@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>වැවේ බෝඩිම - Member Directory</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700;800&amp;family=Gemunu+Libre:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#1d211c",
+                        "tertiary-fixed-dim": "#86efac",
+                        "surface-container-low": "#101410",
+                        "tertiary-dim": "#4ade80",
+                        "primary-container": "#166534",
+                        "on-background": "#e0e4dc",
+                        "surface": "#0a0c0a",
+                        "inverse-primary": "#15803d",
+                        "secondary": "#22c55e",
+                        "surface-container-highest": "#1d211c",
+                        "primary-fixed": "#4be277",
+                        "on-tertiary-container": "#000000",
+                        "surface-dim": "#0a0c0a",
+                        "secondary-fixed-dim": "#16a34a",
+                        "on-tertiary-fixed": "#000000",
+                        "tertiary-fixed": "#86efac",
+                        "outline-variant": "#2f362f",
+                        "error": "#ff6e84",
+                        "surface-tint": "#4be277",
+                        "on-primary": "#000000",
+                        "secondary-fixed": "#22c55e",
+                        "on-tertiary-fixed-variant": "#000000",
+                        "on-error": "#490013",
+                        "on-secondary-container": "#e0e4dc",
+                        "on-primary-fixed": "#000000",
+                        "on-surface-variant": "#a3a8a3",
+                        "secondary-dim": "#16a34a",
+                        "surface-container": "#141914",
+                        "on-surface": "#e0e4dc",
+                        "primary": "#4be277",
+                        "on-tertiary": "#000000",
+                        "surface-container-high": "#181e18",
+                        "primary-dim": "#22c55e",
+                        "error-container": "#a70138",
+                        "surface-container-lowest": "#000000",
+                        "on-primary-container": "#e0e4dc",
+                        "error-dim": "#d73357",
+                        "surface-variant": "#1d211c",
+                        "inverse-surface": "#e0e4dc",
+                        "on-error-container": "#ffb2b9",
+                        "primary-fixed-dim": "#22c55e",
+                        "on-primary-fixed-variant": "#000000",
+                        "outline": "#4f5a4f",
+                        "on-secondary": "#000000",
+                        "surface-bright": "#1d211c",
+                        "on-secondary-fixed": "#000000",
+                        "inverse-on-surface": "#000000",
+                        "on-secondary-fixed-variant": "#000000",
+                        "tertiary": "#4ade80",
+                        "secondary-container": "#166534",
+                        "background": "#050605"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "sinhala": ["Gemunu Libre", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+    <!-- Top Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50">
+        <nav
+            class="w-full flex justify-between items-center px-4 md:px-8 h-20 bg-surface-container-low/80 backdrop-blur-2xl shadow-[0_24px_48px_rgba(0,0,0,0.7)] border-b border-outline-variant/40 relative z-50">
+            <div
+                class="text-3xl font-bold text-primary tracking-wide font-sinhala drop-shadow-[0_0_8px_rgba(75,226,119,0.5)]">
+                වැවේ බෝඩිම
+            </div>
+            <div class="hidden md:flex gap-8 items-center">
+                <button onclick="switchTab('roster')" id="tab-desktop-roster" class="font-['Space_Grotesk'] tracking-tight text-primary border-b-2 border-primary pb-1 hover:text-primary transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] cursor-pointer bg-transparent">Residents</button>
+                <button onclick="switchTab('events')" id="tab-desktop-events" class="font-['Space_Grotesk'] tracking-tight text-on-surface/70 hover:text-primary transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] cursor-pointer bg-transparent border-b-2 border-transparent pb-1">Events</button>
+                <button class="font-['Space_Grotesk'] tracking-tight text-on-surface/70 hover:text-primary transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] cursor-pointer bg-transparent pb-1">Common Area</button>
+            </div>
+            <div class="flex items-center gap-3 text-primary">
+                <button class="hover:text-white transition-colors active:scale-95 p-1"><span
+                        class="material-symbols-outlined">notifications</span></button>
+                <button class="hover:text-white transition-colors active:scale-95 p-1"><span
+                        class="material-symbols-outlined">person_2</span></button>
+                <button id="mobile-menu-btn" class="md:hidden text-primary ml-1 active:scale-95 p-1">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Drawer (Hidden by default) -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-20 left-0 w-full bg-surface-container-high/95 backdrop-blur-3xl border-b border-outline-variant/40 pt-4 pb-8 px-6 flex-col gap-6 shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0 z-40">
+            <button onclick="switchTab('roster'); document.getElementById('mobile-menu-btn').click();" id="tab-mobile-roster" class="text-left font-['Space_Grotesk'] tracking-tight text-primary border-l-2 border-primary pl-3 text-lg hover:text-primary transition-all duration-300 bg-transparent cursor-pointer">Residents</button>
+            <button onclick="switchTab('events'); document.getElementById('mobile-menu-btn').click();" id="tab-mobile-events" class="text-left font-['Space_Grotesk'] tracking-tight text-on-surface/70 hover:text-primary transition-all duration-300 text-lg border-l-2 border-transparent pl-0 bg-transparent cursor-pointer">Events</button>
+            <button class="text-left font-['Space_Grotesk'] tracking-tight text-on-surface/70 hover:text-primary transition-all duration-300 text-lg bg-transparent cursor-pointer pl-0">Common Area</button>
+        </div>
+    </header>
+    <!-- Main Canvas -->
+    <main class="flex-grow pt-32 pb-24 px-6 md:px-12 max-w-[1600px] mx-auto w-full">
+        <!-- Hero Section -->
+        <section
+            class="mb-24 relative rounded-[2rem] overflow-hidden min-h-[614px] flex items-center justify-center p-12 bg-surface-container-lowest border border-outline-variant/30">
+            <div class="absolute inset-0 z-0">
+                <img alt="Wawe Bodima Cover"
+                    class="w-full h-full object-cover object-center opacity-40 mix-blend-screen"
+                    src="images/cover.jpg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+            </div>
+            <div class="relative z-10 text-center max-w-3xl flex flex-col items-center">
+                <span class="label-md text-secondary uppercase mb-6 tracking-[0.2em]">Welcome to</span>
+                <h1
+                    class="text-6xl md:text-8xl font-sinhala mb-8 tracking-wide drop-shadow-[0_0_15px_rgba(75,226,119,0.3)] bg-gradient-to-r from-yellow-400 via-primary to-yellow-400 text-transparent bg-clip-text animate-gradient-text">
+                    වැවේ බෝඩිම</h1>
+                <p class="text-on-surface-variant text-lg md:text-xl font-body max-w-2xl mb-10 leading-relaxed">
+                    A curated collection of creators, thinkers, and nocturnal innovators residing in our digital
+                    sanctuary.
+                </p>
+                <a class="btn-primary px-8 py-4 font-headline text-lg tracking-wide inline-flex items-center gap-3"
+                    href="#roster">
+                    View Roster
+                    <span class="material-symbols-outlined">arrow_downward</span>
+                </a>
+            </div>
+        </section>
+        <!-- Bento Grid Roster -->
+        <section class="scroll-mt-32" id="roster">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="headline-lg text-on-surface">Active Members</h2>
+                    <p class="text-on-surface-variant font-body mt-2">Currently residing in the network.</p>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 text-primary bg-primary/10 px-4 py-2 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <span class="label-md">9 Online</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Hansitha Gamindu" class="w-full h-full object-cover"
+                                    src="images/Hansitha gamindu(cama).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-tertiary bg-tertiary/10 px-3 py-1 rounded-full border border-tertiary/20 capitalize h-fit">Cama</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Hansitha gamindu</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@hansitha_gamindu</p>
+                            <a href="https://wa.me/94718525274" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 71 852 5274
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Hashan Madhawa" class="w-full h-full object-cover"
+                                    src="images/Hasahan Madhawa(Reta).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-secondary bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20 capitalize h-fit">Reta</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Hashan Madhawa</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@hashan_madhawa</p>
+                            <a href="https://wa.me/94755825790" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 75 582 5790
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Lathika Nipun" class="w-full h-full object-cover"
+                                    src="images/Lathika Nipun (jeda).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 capitalize h-fit">Jeda</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Lathika Nipun</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@lathika_nipun</p>
+                            <a href="https://wa.me/94766158613" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 76 61 58 613
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Nisala Cooray" class="w-full h-full object-cover"
+                                    src="images/Nisala Cooray(beru).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-tertiary bg-tertiary/10 px-3 py-1 rounded-full border border-tertiary/20 capitalize h-fit">Beru</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Nisala Cooray</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@nisala_cooray</p>
+                            <a href="https://wa.me/94713959432" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 71 395 9432
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Oshada Anuhas" class="w-full h-full object-cover"
+                                    src="images/Oshada Anuhas(Era).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-secondary bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20 capitalize h-fit">Era</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Oshada Anuhas</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@oshada_anuhas</p>
+                            <a href="https://wa.me/94767934953" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 76 793 4953
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Sasmitha sudusinghe" class="w-full h-full object-cover"
+                                    src="images/Sasmitha sudusinghe(nura).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 capitalize h-fit">Nura</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Sasmitha sudusinghe</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@sasmitha_sudusinghe</p>
+                            <a href="https://wa.me/94763450468" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 76 345 0468
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 7 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Sithila Gayashan" class="w-full h-full object-cover"
+                                    src="images/Sithila Gayashan (neliya).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-tertiary bg-tertiary/10 px-3 py-1 rounded-full border border-tertiary/20 capitalize h-fit">Neliya</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Sithila Gayashan</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@sithila_gayashan</p>
+                            <a href="https://wa.me/94718515998" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 71 851 5998
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 8 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Tharindu Danushka" class="w-full h-full object-cover"
+                                    src="images/Tharindu Danushka(luka).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-secondary bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20 capitalize h-fit">Luka</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Tharindu Danushka</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@tharindu_danushka</p>
+                            <a href="https://wa.me/94766563151" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 76 656 3151
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 9 -->
+                <article
+                    class="member-card bg-surface-container-low rounded-2xl p-6 ambient-shadow group cursor-pointer flex flex-col">
+                    <div class="flex justify-between items-start mb-6 z-10 relative">
+                        <div class="dp-hitbox w-20 h-20">
+                            <div
+                                class="dp-wrapper rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary/50 transition-colors">
+                                <img alt="Profile picture of Thilina Dhananjaya" class="w-full h-full object-cover"
+                                    src="images/Thilina Dhananjaya(Baka).jpg" />
+                            </div>
+                        </div>
+                        <span
+                            class="label-md text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 capitalize h-fit">Baka</span>
+                    </div>
+                    <div class="z-10 relative flex-grow flex flex-col">
+                        <h3 class="font-headline text-2xl text-on-surface mb-1 capitalize">Thilina Dhananjaya</h3>
+                        <div class="flex flex-col gap-2 mt-1">
+                            <p class="text-primary-dim font-body text-sm lowercase m-0">@thilina_dhananjaya</p>
+                            <a href="https://wa.me/94767727352" target="_blank"
+                                class="flex items-center justify-center gap-2 text-xs font-semibold bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white border border-[#25D366]/20 px-3 py-1.5 rounded-full transition-all duration-300 w-fit"
+                                title="Chat on WhatsApp">
+                                <svg fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4">
+                                    <path
+                                        d="M12.031 0C5.385 0 0 5.387 0 12.035c0 2.124.553 4.195 1.604 6.015L.198 24l6.104-1.601A11.968 11.968 0 0 0 12.031 24c6.645 0 12.031-5.388 12.031-12.035C24.062 5.387 18.676 0 12.031 0zm0 22.01c-1.802 0-3.565-.483-5.11-1.398l-.367-.217-3.794.996.994-3.7-.238-.378A9.975 9.975 0 0 1 2.052 12.03c0-5.498 4.475-9.974 9.979-9.974 5.502 0 9.977 4.476 9.977 9.974 0 5.496-4.475 9.98-9.977 9.98zm5.474-7.466c-.3-.15-1.776-.877-2.051-.977-.275-.1-.475-.15-.675.151-.2.302-.776.977-.951 1.178-.175.2-.35.226-.65.076-.3-.15-1.267-.468-2.414-1.493-.892-.796-1.496-1.782-1.671-2.083-.175-.302-.019-.465.131-.615.135-.135.301-.35.451-.525.15-.175.201-.301.301-.5.101-.2.05-.376-.025-.526-.075-.151-.676-1.629-.926-2.23-.243-.586-.49-.506-.675-.515-.174-.009-.374-.009-.574-.009-.2 0-.525.075-.801.376-.275.3-1.05 1.026-1.05 2.502s1.075 2.902 1.226 3.102c.151.2 2.115 3.229 5.126 4.53.717.311 1.276.496 1.713.635.719.227 1.374.195 1.888.118.577-.087 1.776-.726 2.026-1.427.25-.701.25-1.302.175-1.427-.075-.125-.275-.2-.575-.35z">
+                                    </path>
+                                </svg>
+                                +94 76 772 7352
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section class="scroll-mt-32 hidden pb-12 w-full" id="events">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="headline-lg text-on-surface">Upcoming Birthdays</h2>
+                    <p class="text-on-surface-variant font-body mt-2">Celebrate with the residents.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="birthdays-grid">
+                <!-- Birthday Cards generated by JS -->
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full py-12 px-8 bg-[#101410] border-t border-[#1d211c] flex flex-col md:flex-row justify-between items-center gap-6 mt-auto opacity-80 hover:opacity-100 transition-opacity">
+        <div class="text-2xl font-black text-[#4be277] font-sinhala drop-shadow-[0_0_8px_rgba(75,226,119,0.3)]">
+            වැවේ බෝඩිම
+        </div>
+        <div class="font-['Space_Grotesk'] text-sm uppercase tracking-widest text-[#e0e4dc]/50 mt-2 md:mt-0">
+            © 2026 වැවේ බෝඩිම. All rights reserved.
+        </div>
+        <div class="flex gap-6">
+            <a class="font-['Space_Grotesk'] text-sm uppercase tracking-widest text-[#e0e4dc]/40 hover:text-[#4be277] hover:tracking-[0.2em] transition-all duration-500"
+                href="#">Privacy</a>
+            <button onclick="toggleModal('rules-modal')"
+                class="font-['Space_Grotesk'] text-sm uppercase tracking-widest text-[#e0e4dc]/40 hover:text-[#4be277] hover:tracking-[0.2em] transition-all duration-500 uppercase cursor-pointer bg-transparent border-none p-0 inline-block">
+                House Rules
+            </button>
+        </div>
+    </footer>
+    <!-- House Rules Modal -->
+    <div id="rules-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center pointer-events-none">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-auto"
+            onclick="toggleModal('rules-modal')"></div>
+        <div
+            class="modal-content bg-surface-container-high border border-outline-variant/50 rounded-3xl p-8 md:p-12 max-w-lg w-full mx-4 relative transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto shadow-2xl">
+            <button onclick="toggleModal('rules-modal')"
+                class="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full"><span
+                    class="material-symbols-outlined">close</span></button>
+            <h2 class="text-3xl font-headline text-primary mb-6 flex items-center gap-3">
+                <span class="material-symbols-outlined text-4xl">gavel</span>
+                House Rules
+            </h2>
+            <div class="space-y-6 text-on-surface/80 font-body">
+                <div class="flex items-start gap-4">
+                    <div class="bg-primary/10 p-2 rounded-xl text-primary mt-1"><span
+                            class="material-symbols-outlined">clean_hands</span></div>
+                    <div>
+                        <h4 class="font-headline text-lg text-on-surface mb-1">Maintain Hygiene</h4>
+                        <p class="text-sm">Keep your surroundings clean and dispose of trash in designated bins to
+                            ensure a healthy space.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-primary/10 p-2 rounded-xl text-primary mt-1"><span
+                            class="material-symbols-outlined">inventory_2</span></div>
+                    <div>
+                        <h4 class="font-headline text-lg text-on-surface mb-1">Equipment Integrity</h4>
+                        <p class="text-sm">Always return borrowed equipment to its correct place after use. Report
+                            damages immediately.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-primary/10 p-2 rounded-xl text-primary mt-1"><span
+                            class="material-symbols-outlined">nightlight</span></div>
+                    <div>
+                        <h4 class="font-headline text-lg text-on-surface mb-1">Respect the Night Hours</h4>
+                        <p class="text-sm">Maintain low noise levels during the night to allow fellow residents a
+                            peaceful rest.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="w-full mt-8 btn-primary px-6 py-3 font-headline text-lg tracking-wide rounded-xl"
+                onclick="toggleModal('rules-modal')">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Birthday Calendar Modal -->
+    <div id="bday-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center pointer-events-none">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-auto" onclick="toggleModal('bday-modal')"></div>
+        <div class="modal-content bg-surface-container-high border border-outline-variant/50 rounded-3xl p-8 max-w-sm w-full mx-4 relative transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto shadow-2xl flex flex-col items-center">
+            <button onclick="toggleModal('bday-modal')" class="absolute top-4 right-4 text-on-surface-variant hover:text-error transition-colors p-1 rounded-full bg-surface-container-highest flex items-center justify-center w-8 h-8"><span class="material-symbols-outlined text-lg">close</span></button>
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 border border-primary/20">
+                <span class="material-symbols-outlined text-5xl text-primary drop-shadow-[0_0_12px_rgba(75,226,119,0.5)]">cake</span>
+            </div>
+            
+            <h2 id="bday-modal-name" class="text-2xl font-headline text-on-surface mb-1 capitalize text-center">Name</h2>
+            <div class="flex items-center gap-2 mb-6">
+                <span id="bday-modal-age" class="label-md bg-secondary text-on-primary px-3 py-1 rounded-full font-bold shadow-[0_0_10px_rgba(34,197,94,0.4)]">Age</span>
+            </div>
+
+            <div class="w-full bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30">
+                <div class="flex justify-between items-center mb-4">
+                    <button class="text-on-surface-variant"><span class="material-symbols-outlined">chevron_left</span></button>
+                    <span id="bday-modal-month" class="font-headline font-bold text-on-surface tracking-wide">Month</span>
+                    <button class="text-on-surface-variant"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                    <span class="text-xs text-on-surface-variant font-bold">Su</span>
+                    <span class="text-xs text-on-surface-variant font-bold">Mo</span>
+                    <span class="text-xs text-on-surface-variant font-bold">Tu</span>
+                    <span class="text-xs text-on-surface-variant font-bold">We</span>
+                    <span class="text-xs text-on-surface-variant font-bold">Th</span>
+                    <span class="text-xs text-on-surface-variant font-bold">Fr</span>
+                    <span class="text-xs text-on-surface-variant font-bold">Sa</span>
+                </div>
+                <div id="bday-modal-grid" class="grid grid-cols-7 gap-1 text-center">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
